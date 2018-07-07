@@ -128,11 +128,28 @@ contract TestAdoption{
 * truffle unbox 를 통하여 만든 디렉토리이므로 이미 pet shop 예제 진행을 위한 front-end 코드가 포함되어있다.
 * 몇가지 설정만 바꿔주면 바로 사용이 가능하다.
 1. app.js
-    * src/js/app.js 파일을 연다
-    * initWeb3 함수의 코멘트에 다음과 같은 것을 채워 넣는다.
+* src/js/app.js 파일을 연다
+* initWeb3 함수의 코멘트에 다음과 같은 것을 채워 넣는다.
 ```Node.js
 if(typeof web3 !== 'undefined') {
   App.wep3Provider = new Web3.providers.HttpProvider('http://localhost:7545');
 }
 web3 = new Web3(App.web3provider);
 ```
+* 이미 활성화 된 web3 가 있는지 확인하고, 있으면 그것을 사용하고 아니면 생성하여 사용한다.
+* initContract 함수의 코멘트가 있는 부분에 다음과 같이 채워 넣는다.
+```Node.js
+$.getJSON('Adoption.json', function(data) {
+  // Get necessary contract artifact file and instantiate it with truffle contract
+  var AdoptionArtifact = data;
+  App.contracts.Adoption = TruffleContract(AdoptionArtifact);
+
+  // Set the provider for our contract
+  App.contracts.Adoption.setProvider(App.web3Provider);
+
+  // Use our contract to retrieve and mark the adopted pets
+  return App.markAdopted();
+});
+
+```
+* 
