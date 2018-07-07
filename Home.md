@@ -78,7 +78,7 @@ module.exports = {
 };
 ```
 * 터미널에서 truffle migrate 명령어를 이용하여 migration 한다.
-* 이후 Ganache를 통하여 블록체인이 tranjection을 통하여 블록을 생성하였는지 확인한다. 이 migration을 통하여 100이더였던 것이 조금 깎인다.
+* 이후 Ganache를 통하여 블록체인이 transection을 통하여 블록을 생성하였는지 확인한다. 이 migration을 통하여 100이더였던 것이 조금 깎인다.
 
 ## smart contract test
 * test는 Solidity 와 JavaScript 모두 가능하다.
@@ -174,4 +174,9 @@ App.contracts.Adoption.deployed().then(function(instance) {
   console.log(err.message);
 });
 ```
-
+* 코드에 대한 설명은 다음과 같다.
+    * deploy된 Adoptioin contract에 진입하여 그 instance에 getAdopters()를 호출한다.
+    * call() 을 사용하면 transection 없이 데이터를 읽을 수 있다 즉, 이더를 소비하지 않는다.
+    * getAdopters() 를 이용하여 모든 항목을 확인한다. 이더리움은 0으로 초기화 되어있기에 0이 아니면 address가 저장되어 있는것이다.
+    * 주소가 존재한다면, adopt 버튼을 비활성화 하고 text를 success로 바꾸어 준다
+    * 모든 error는 console에 로깅된다.
