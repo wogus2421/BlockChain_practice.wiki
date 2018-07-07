@@ -180,3 +180,55 @@ App.contracts.Adoption.deployed().then(function(instance) {
     * getAdopters() 를 이용하여 모든 항목을 확인한다. 이더리움은 0으로 초기화 되어있기에 0이 아니면 address가 저장되어 있는것이다.
     * 주소가 존재한다면, adopt 버튼을 비활성화 하고 text를 success로 바꾸어 준다
     * 모든 error는 console에 로깅된다.
+
+* 마지막으로 handleAdopt 함수의 주석을 지우고 다음과 같이 채워넣는다
+```Node.js
+var adoptionInstance;
+web3.eth.getAccounts(function(error, accounts) {
+  if (error) {
+    console.log(error);
+  }
+  var account = accounts[0];
+  App.contracts.Adoption.deployed().then(function(instance) {
+    adoptionInstance = instance;
+    //Execute adopt as a transection by sending account
+    return adoptionInstance.adopt(petId, {from: account});
+  }).then(function(result) {
+    return App.markAdopted();
+  }).catch(function(error) {
+    console.log(err.message);
+  });
+});
+```
+* 코드에 대한 설명은 다음과 같다
+    * web3를 이용하여 사용자의 계정을 가져온다. error check 후 callback 에서 첫 번 째 계정을 선택한다.
+    * deploy된 constract를 가져와서 adoptionInstance에 저장. transection을 보낼 것 이기 때문에 from 의 계정이 필요하며 이더로 지불하는 gas 가필요하다. adopt 함수를 실행하여 transection을 보낸다.
+    * transection 전송의 결과는 transection object 이다. 오류가 발생하지 않았다면 markAdopted로 UI를 동기화한다.
+
+## dapp 사용
+1. 메타마스크 사용
+* 메타마스크를 로그인한다
+* main network에 접속한 상태에서 커스텀을 누르고, ganache의 주소(private net)으로 접속한다.
+* ganache의 계좌를 import하여 동기화가 잘 되었는지 확인한다.
+2. lite-server 설치 및 사용
+* npm install lite-server -g 로 다운받는다
+* bs-config.jason 파일을 열어서 다음과 같은 내용을 확인한다.
+```
+{
+  "server":{
+    "baseDir": ["./src","./build/contracts"]
+  }
+}
+```
+* pakage.jason 파일도 확인한다.
+```
+"scripts": {
+  "dev": "lite-server",
+  "test": "echo \"Error: no test specified\" && exit 1"
+},
+```
+* 모두 확인하였다면 npm run dev로 실행 시킬 수있다.
+
+## 오류
+* 메타마스크 이슈로 인한 실패 가능성이 있다
+* 가나슈랑 메타마스크 연동할 때 에러가 잦다............
