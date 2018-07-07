@@ -39,3 +39,17 @@ contract Adoption {
   }
 }
 ```
+* 함수에 대한 간략한 설명
+    * 여기엔 없으나 최근의 버전에선 생성자를 만들 때 function Adoption() 으로도 가능하고 constucter() 로도 가능하다.
+    * adopt :  petId를 받아 분양하고, adopter의 petId 인덱스에 메세지를 보낸(계약한) 사람의 주소를 저장하고, 성공시 그 petId를 return 한다.
+    * getAdopters : 매개변수는 없으며 adopters 라고하는 16개짜리 address 배열을 return한다.
+### Solidity는 컴파일 기반의 언어이고, EVM 에서 실행되기 위하여 바이트 코드로 컴파일 해야한다.
+* truffle compile 명령어를 이용하여 컴파일 하면 된다.
+* 컴파일 시, .\build/contracts 에 compile된 정보를 담은 json 파일이 생긴다
+    * 코드를 고쳤을 시에는 json 파일을 지우고 다시 컴파일 하도록 하자.
+
+## migration
+* 컴파일에 성공하면 다음 단계로 migrate 해야한다
+    * migration은 어플리케이션의 contract state를 변경하여 다음 state로 이동시키는 script다. 첫 번 째 migration은 새 코드를 deploy하는 것이지만, 시간이 지남에 따라 data를 이동하거나, contract를 새로운 것으로 대체할 수 있다.
+* migrations/ 폴더에 default로 1_initial_migration.js 파일이 존재한다.
+    * 이 js 파일은 
