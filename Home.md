@@ -76,3 +76,6 @@ module.exports = {
   }
 };
 ```
+* 터미널에서 truffle migrate 명령어를 이용하여 migration 한다.
+* 이후 Ganache를 통하여 블록체인이 tranjection을 통하여 블록을 생성하였는지 확인한다. 이 migration을 통하여 100이더였던 것이 조금 깎인다.
+
