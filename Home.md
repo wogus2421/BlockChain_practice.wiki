@@ -52,4 +52,12 @@ contract Adoption {
 * 컴파일에 성공하면 다음 단계로 migrate 해야한다
     * migration은 어플리케이션의 contract state를 변경하여 다음 state로 이동시키는 script다. 첫 번 째 migration은 새 코드를 deploy하는 것이지만, 시간이 지남에 따라 data를 이동하거나, contract를 새로운 것으로 대체할 수 있다.
 * migrations/ 폴더에 default로 1_initial_migration.js 파일이 존재한다.
-    * 이 js 파일은 
+    * 이 js 파일은 이후 smart contract의 magration을 관찰하기 위하여 Migration.sol의 deploy를 관리하며, 수정되지 않은 contract의 2중 배포를 막는다.
+
+* migrations/ 디렉토리에 2_deploy_contracts.js파일을 생성한다. 내용은 다음과 같다.
+```JavaScript
+var Adoption = artifacts.require("./Adoption.sol");
+moodule.exports = funtion(deployer) {
+  deployer.deploy(Adoption);
+}
+```
