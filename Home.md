@@ -39,6 +39,7 @@ contract Adoption {
   }
 }
 ```
+* public으로 선언한 변수는 자동으로 getter 함수를 갖는다. key 값을 통하여 단일 변수을 얻어올 수있다.
 * 함수에 대한 간략한 설명
     * 여기엔 없으나 최근의 버전에선 생성자를 만들 때 function Adoption() 으로도 가능하고 constucter() 로도 가능하다.
     * adopt :  petId를 받아 분양하고, adopter의 petId 인덱스에 메세지를 보낸(계약한) 사람의 주소를 저장하고, 성공시 그 petId를 return 한다.
@@ -78,4 +79,48 @@ module.exports = {
 ```
 * 터미널에서 truffle migrate 명령어를 이용하여 migration 한다.
 * 이후 Ganache를 통하여 블록체인이 tranjection을 통하여 블록을 생성하였는지 확인한다. 이 migration을 통하여 100이더였던 것이 조금 깎인다.
+
+## smart contract test
+* test는 Solidity 와 JavaScript 모두 가능하다.
+* test/ 디렉토리에 TestAdoption.sol 파일을 생성한다.
+* 내용은 다음과 같다.
+```Solidity
+pragma solidity ^0.4.17;
+import "truffle/Assert.sol";
+import "truffle/DeployedAddresses.sol";
+import "../contracts/Adoption.sol";
+
+contract TestAdoption{
+  Adoption adoption = Adoption(DeployedAddresses.Adoption());
+
+  function testUserCanAdopPet() public{
+    unit returnedId = adoption.adopt(8);
+    unit expected = 8;
+    Assert.equal(returnedId, expected, "Adoption of pet ID 8 should be recorded.");
+  }
+
+  function testGetAdopterAddressByPetId() public {
+    address expected = this;
+    address adopter = adoption.adopters(8);
+    Assert.equal(adopter, expected, "Owner of pet ID 8 should be recoreded.");
+  }
+
+  function testGetAdopterAddressByPetIdInArray() public {
+    address expected =this;
+    address [16] memory adopters = adoption.getAdopters();
+    Assertequal(adopters[8], expected, "Owner of pet ID 8 should be recorded.");
+  }
+}
+```
+* imports
+    * Assert.sol : 테스트에 사용할 assertion을 제공, global이다.
+    * DeployedAddresses.sol : 테스트 실행시에 테스트할 contract를 새로 배포한다. 이때 배포한 contract의 address를 가져오는 역할. 이또한 전역 truffle 파일이다.
+    * Adoption.sol : 우리가 테스트하고자 하는 contract 
+* functions
+    * testUserCanAdoptPet : petId 8 을 이용하여 adopt()를 실행하고, 예측값인 8을 따로선언하여 Assert로 확인한다.
+    * testGetAdopterAddressByPetId : Adoption.sol 에서 public 변수 선언으로 인한 getter를 확인하는 함수이다. 
+    * testGetAdopterAddressByPetIdInArray : adopters 배열에 PetId 8 을 첫 입양한 테스트를 알기에 그 contract 주소와 비교한다.
+        * solidity에서 memory 는 contract의 storage에 저장하는 것이 아닌 일시적인 값 저장을 의미한다.
+
+* 작성이 끝났다면, truffle test 명령어를 이용하여 test를 진행한다. 
 
