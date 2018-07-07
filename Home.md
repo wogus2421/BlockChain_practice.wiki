@@ -124,3 +124,15 @@ contract TestAdoption{
 
 * 작성이 끝났다면, truffle test 명령어를 이용하여 test를 진행한다. 
 
+## front-end 만들기
+* truffle unbox 를 통하여 만든 디렉토리이므로 이미 pet shop 예제 진행을 위한 front-end 코드가 포함되어있다.
+* 몇가지 설정만 바꿔주면 바로 사용이 가능하다.
+1. app.js
+    * src/js/app.js 파일을 연다
+    * initWeb3 함수의 코멘트에 다음과 같은 것을 채워 넣는다.
+```Node.js
+if(typeof web3 !== 'undefined') {
+  App.wep3Provider = new Web3.providers.HttpProvider('http://localhost:7545');
+}
+web3 = new Web3(App.web3provider);
+```
