@@ -152,4 +152,26 @@ $.getJSON('Adoption.json', function(data) {
 });
 
 ```
-* 
+* 코드에 대한 설명은 다음과 같다.
+    * 먼저 smart contract 의 artifact를 검색한다. artifact는 deploy된 address 및 ABI와 같은 contract에 대한 정보이다.
+    * callback에 artifact 가 생기면 TruffleContract로 전달하여 contract 의 instance를 생성한다.
+    * instance화 된 contract를 통하여 web3 provider를 설정한다.
+    * 이전에 이미 분양된 pet 인경우엔 markAdopted를 이용하여 UI 업데이트
+
+* markAdopted 함수에 주석을 제거하고 다음과 같이 채워 넣는다.
+```Node.js
+var adoptionInstance;
+App.contracts.Adoption.deployed().then(function(instance) {
+  adoptionInstance = instance;
+  return adoptioinInstance.getAdopters.call();
+}).then(function(adopters) {
+  for (i = 0; i< adopters.length; i++) {
+    if(adopters[i] !== '0x0~') { // 0~ -> 0 40개
+      $('.panel-pet').eq(i).find('button').text('Success').attr('disabled',true);
+    }
+  }
+}).catch(function(err) {
+  console.log(err.message);
+});
+```
+
