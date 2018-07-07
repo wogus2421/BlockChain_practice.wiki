@@ -1,4 +1,4 @@
-# Dapp 관련한 간단한 예제
+# Dapp 관련한 간단한 예제(truffle 이용한 pet-shop)
 * 조건
     * 16마리의 애완동물에 대한 정보를 가지고 있다.
     * pet shop에서 입양되는 애완동물과 Ethereum 주소를 연관시키는 Dapp이 목표이다.
