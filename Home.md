@@ -61,3 +61,18 @@ moodule.exports = funtion(deployer) {
   deployer.deploy(Adoption);
 }
 ```
+* 블록체인으로 contract를 migrate 하기 전에 블록체인을 실행해야한다. Ganach를 이용한 private net을 사용할 것이므로 Ganache를 키면된다.
+* truffle.js 에서 Ganache를 설정한다. 다음과 같은 형태로하면 된다.
+```Node.js
+module.exports = {
+  // See <http://truffleframework.com/docs/advanced/configuration>
+  // for more about customizing your Truffle configuration!
+  networks: {
+    development: {
+      host: "127.0.0.1",
+      port: 7545,
+      network_id: "*" // Match any network id
+    }
+  }
+};
+```
